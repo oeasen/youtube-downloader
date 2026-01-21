@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glass Downloader</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="background">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+
+    <div class="glass-card">
+        <h1>YouTube Letöltő</h1>
+        <p class="subtitle">Illeszd be a linket, válaszd ki a minőséget.</p>
+
+        <div class="search-box">
+            <input type="text" id="urlInput" placeholder="https://www.youtube.com/watch?v=...">
+            <button id="searchBtn" onclick="getInfo()">Keresés</button>
+        </div>
+
+        <div id="loader" class="hidden">
+            <div class="spinner"></div>
+            <p>Videó elemzése...</p>
+        </div>
+        
+        <div id="results" class="hidden">
+            <div class="video-meta">
+                <img id="thumb" src="" alt="Thumbnail">
+                <div class="meta-text">
+                    <h3 id="videoTitle">Videó címe</h3>
+                    <span id="videoDuration">00:00</span>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-link active" onclick="openTab(event, 'tab-mp4')">MP4 (Videó)</button>
+                <button class="tab-link" onclick="openTab(event, 'tab-mp3')">MP3 (Hang)</button>
+            </div>
+
+            <div id="tab-mp4" class="tab-content active-content">
+                <div class="control-group">
+                    <label for="qualitySelect">Válassz minőséget:</label>
+                    <select id="qualitySelect" class="glass-select">
+                        </select>
+                </div>
+                <button class="download-btn btn-video" onclick="startDownload('mp4')">MP4 Letöltése</button>
+            </div>
+
+            <div id="tab-mp3" class="tab-content">
+                <p>Legjobb minőségű hang kinyerése (kb. 192kbps).</p>
+                <button class="download-btn btn-audio" onclick="startDownload('mp3')">MP3 Letöltése</button>
+            </div>
+
+        </div> </div> <script src="/static/script.js"></script>
+</body>
+</html>
